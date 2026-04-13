@@ -1,0 +1,411 @@
+/**
+ * Tokens del Sistema de Diseño y Configuración
+ */
+:root {
+    --bg-color: #0b1622;
+    --card-bg: rgba(21, 31, 46, 0.7);
+    --text-primary: #f0f3f5;
+    --text-secondary: #9fadbd;
+    --accent: #3dbbee;
+    --accent-glow: rgba(61, 187, 238, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    --radius-lg: 20px;
+    --radius-md: 12px;
+}
+
+/**
+ * Reset Base y Tipografía
+ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(61, 187, 238, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    min-height: 100vh;
+    padding: 1.5rem;
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+/**
+ * Layout de Cabecera y Búsqueda
+ */
+.header {
+    max-width: 900px;
+    margin: 1rem auto 3rem;
+    text-align: center;
+    padding: 0 1rem;
+}
+
+h1 {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, #8b5cf6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+}
+
+.search-container {
+    display: flex;
+    gap: 0.75rem;
+    background: var(--card-bg);
+    padding: 0.75rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    margin-bottom: 1.5rem;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+/**
+ * Inputs de Formulario y Controles
+ */
+input, select {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
+    padding: 0 1.25rem;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+    height: 54px;
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+}
+
+input:focus, select:focus {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 4px var(--accent-glow);
+}
+
+select {
+    cursor: pointer;
+    min-width: 140px;
+    flex: 0 1 auto;
+}
+
+option {
+    background: #151f2e;
+    color: white;
+}
+
+button {
+    background: var(--accent);
+    color: #0b1622;
+    border: none;
+    padding: 0 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    height: 54px;
+    white-space: nowrap;
+    font-size: 0.95rem;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 25px var(--accent-glow);
+    filter: brightness(1.15);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(0.5);
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    border: 1px solid var(--glass-border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/**
+ * Cuadrícula de Contenido Manga
+ * Cuadrícula escalable que utiliza auto-fill para una responsividad fluida.
+ */
+.manga-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/**
+ * Componente de Tarjeta
+ * Implementa glassmorphism y micro-interacciones.
+ */
+.manga-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    transition: var(--transition);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    display: flex;
+    flex-direction: column;
+}
+
+.manga-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+.manga-image {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    background: #151f2e;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.manga-card:hover .manga-image {
+    filter: brightness(1.1);
+    transform: scale(1.05);
+}
+
+.manga-info {
+    padding: 1.25rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+/**
+ * Grupo de Títulos y Lógica de Copiado
+ */
+.manga-title-romaji, .manga-title-english, .manga-title-native {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.manga-title-romaji span, .manga-title-english span, .manga-title-native span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-break: break-word;
+}
+
+.copy-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.copy-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.1);
+}
+
+.copy-btn.copied {
+    border-color: #4ade80;
+    background: rgba(74, 222, 128, 0.1);
+}
+
+.manga-title-romaji {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.3;
+}
+
+.manga-title-english {
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    opacity: 0.9;
+}
+
+.manga-title-native {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    opacity: 0.7;
+}
+
+/**
+ * Indicadores de Estado y Errores
+ */
+.loading {
+    text-align: center;
+    padding: 5rem 2rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    display: none;
+}
+
+.error {
+    text-align: center;
+    padding: 1.5rem;
+    color: #ff4d4d;
+    background: rgba(255, 77, 77, 0.1);
+    border: 1px solid rgba(255, 77, 77, 0.2);
+    border-radius: var(--radius-md);
+    display: none;
+    margin: 1.5rem auto;
+    max-width: 600px;
+    animation: shake 0.5s ease;
+}
+
+/**
+ * Keyframes de Animación
+ */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/**
+ * Layouts Adaptativos (Breakpoints)
+ */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    .header {
+        margin-bottom: 2rem;
+    }
+
+    .search-container {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+        background: rgba(21, 31, 46, 0.9);
+    }
+
+    input, select, button {
+        width: 100%;
+        flex: none;
+        height: 50px;
+    }
+
+    .actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .manga-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 1.25rem;
+        padding: 0;
+    }
+
+    .manga-info {
+        padding: 1rem;
+    }
+
+    .manga-title-romaji {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    .manga-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+}
+
+/**
+ * Sección de Pie de Página
+ */
+.footer {
+    text-align: center;
+    margin-top: 4rem;
+    padding: 2rem 1rem;
+    border-top: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    margin-top: 0.5rem;
+}
+
+.footer-links a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}

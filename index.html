@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AniList Manga Extractor | Multi-Status</title>
+    <meta name="description" content="Extrae y visualiza tus mangas (Completados, Planeados o Leyendo) de AniList con estilo.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>AniList Manga Extractor</h1>
+        
+        <div class="search-container">
+            <input type="text" id="username" placeholder="Usuario de AniList..." autocomplete="off">
+            <select id="statusSelect">
+                <option value="COMPLETED">Completados</option>
+                <option value="PLANNING">Planeados (Lista de deseos)</option>
+                <option value="CURRENT">Leyendo (En curso)</option>
+                <option value="DROPPED">Abandonados</option>
+                <option value="PAUSED">Pausados</option>
+            </select>
+            <button id="fetchBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Extraer Lista
+            </button>
+        </div>
+
+        <div class="actions">
+            <button id="exportBtn" class="btn-secondary" disabled title="Primero debes extraer una lista">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                Descargar JSON
+            </button>
+        </div>
+
+        <div id="error" class="error"></div>
+    </header>
+
+    <main>
+        <div id="loading" class="loading">Buscando en AniList...</div>
+        <div id="mangaGrid" class="manga-grid">
+            <!-- Los mangas se renderizarán aquí -->
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 AniList Manga Extractor. Desarrollado con tecnología moderna.</p>
+        <div class="footer-links">
+            <a href="https://anilist.co" target="_blank" rel="noopener">Powered by AniList API</a>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
